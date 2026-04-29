@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Drawer, Form, Input, Button, message, Switch, Divider, Space, Alert } from 'antd';
+import { Drawer, Form, Input, Button, Switch, Divider, Space, Alert, App } from 'antd';
 import { SettingOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import { useAppContext } from '../../context/AppContext';
 import { validateLLMConfig } from '../../utils/llmUtils';
@@ -10,6 +10,7 @@ interface LLMConfigProps {
 }
 
 const LLMConfig: React.FC<LLMConfigProps> = ({ visible, onClose }) => {
+  const { message } = App.useApp();
   const { llmConfig, updateLLMConfig } = useAppContext();
   const [form] = Form.useForm();
   const [showAdvanced, setShowAdvanced] = useState(false);

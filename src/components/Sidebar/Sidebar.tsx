@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Layout, Menu, Upload, Button, Card, List, Typography, Tag, Divider, Modal, message, Popconfirm } from 'antd';
+import { Layout, Menu, Upload, Button, Card, List, Typography, Tag, Divider, Modal, Popconfirm, App } from 'antd';
 import { 
   UploadOutlined, 
   DatabaseOutlined, 
@@ -16,6 +16,7 @@ const { Sider } = Layout;
 const { Text, Title } = Typography;
 
 const Sidebar: React.FC = () => {
+  const { message } = App.useApp();
   const { datasets, chatHistory, addDataset, loadChatHistory, deleteChatHistory, setLoading, setError } = useAppContext();
   const [activeKey, setActiveKey] = useState<string>('data');
   const [builtinModalVisible, setBuiltinModalVisible] = useState(false);

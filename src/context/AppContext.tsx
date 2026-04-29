@@ -1,6 +1,8 @@
-import React, { createContext, useContext, useReducer, useCallback } from 'react';
+import React, { createContext, useContext, useReducer, useCallback, useEffect } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { DatasetInfo, LLMConfig, ChatMessage, ChatHistory } from '../types';
+
+const LLM_CONFIG_STORAGE_KEY = 'ai_analytics_llm_config';
 
 interface AppState {
   currentDataset: DatasetInfo | null;
@@ -25,14 +27,26 @@ type AppAction =
   | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'SET_ERROR'; payload: string | null };
 
-const initialState: AppState = {
-  currentDataset: null,
-  datasets: [],
-  llmConfig: {
+const loadLLMConfigFromStorage = (): LLMConfig => {
+  try {
+    const stored = localStorage.getItem(LLM_CONFIG_STORAGE_KEY);
+    if (stored) {
+      return JSON.parse(stored);
+    }
+  } catch (e) {
+    console.error('Failed to load LLM config from localStorage:', e);
+  }
+  return {
     apiKey: '',
     baseUrl: 'https://api.openai.com/v1',
     modelName: 'gpt-3.5-turbo'
-  },
+  };
+};
+
+const initialState: AppState = {
+  currentDataset: null,
+  datasets: [],
+  llmConfig: loadLLMConfigFromStorage(),
   currentChat: [],
   chatHistory: [],
   isLoading: false,
@@ -63,11 +77,18 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         currentDataset: state.currentDataset?.id === action.payload ? null : state.currentDataset
       };
 
-    case 'UPDATE_LLM_CONFIG':
+    case 'UPDATE_LLM_CONFIG': {
+      const newConfig = { ...state.llmConfig, ...action.payload };
+      try {
+        localStorage.setItem(LLM_CONFIG_STORAGE_KEY, JSON.stringify(newConfig));
+      } catch (e) {
+        console.error('Failed to save LLM config to localStorage:', e);
+      }
       return {
         ...state,
-        llmConfig: { ...state.llmConfig, ...action.payload }
+        llmConfig: newConfig
       };
+    }
 
     case 'ADD_MESSAGE':
       return {
