@@ -1,4 +1,4 @@
-import { ConfigProvider, theme } from 'antd';
+import { ConfigProvider, theme, App as AntApp } from 'antd';
 import { AppProvider } from './context/AppContext';
 import MainLayout from './components/MainLayout/MainLayout';
 
@@ -29,9 +29,11 @@ const App: React.FC = () => {
         }
       }}
     >
-      <AppProvider>
-        <MainLayout />
-      </AppProvider>
+      <AntApp>
+        <AppProvider>
+          <MainLayout />
+        </AppProvider>
+      </AntApp>
     </ConfigProvider>
   );
 };

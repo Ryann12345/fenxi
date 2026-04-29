@@ -18,7 +18,7 @@ const StatsCards: React.FC = () => {
   return (
     <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
       <Col xs={24} sm={12} md={6}>
-        <Card bordered={false} style={{ borderRadius: 12, background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
+        <Card variant="borderless" style={{ borderRadius: 12, background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
           <Statistic
             title={<span style={{ color: 'rgba(255,255,255,0.85)' }}>数据行数</span>}
             value={totalRows}
@@ -28,7 +28,7 @@ const StatsCards: React.FC = () => {
         </Card>
       </Col>
       <Col xs={24} sm={12} md={6}>
-        <Card bordered={false} style={{ borderRadius: 12, background: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)' }}>
+        <Card variant="borderless" style={{ borderRadius: 12, background: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)' }}>
           <Statistic
             title={<span style={{ color: 'rgba(255,255,255,0.85)' }}>字段数量</span>}
             value={totalColumns}
@@ -38,7 +38,7 @@ const StatsCards: React.FC = () => {
         </Card>
       </Col>
       <Col xs={24} sm={12} md={6}>
-        <Card bordered={false} style={{ borderRadius: 12, background: totalMissingValues > 0 ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' : 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)' }}>
+        <Card variant="borderless" style={{ borderRadius: 12, background: totalMissingValues > 0 ? 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' : 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)' }}>
           <Statistic
             title={
               <span style={{ color: totalMissingValues > 0 ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.65)' }}>
@@ -57,7 +57,7 @@ const StatsCards: React.FC = () => {
         </Card>
       </Col>
       <Col xs={24} sm={12} md={6}>
-        <Card bordered={false} style={{ borderRadius: 12, background: totalOutliers > 0 ? 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' : 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)' }}>
+        <Card variant="borderless" style={{ borderRadius: 12, background: totalOutliers > 0 ? 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' : 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)' }}>
           <Statistic
             title={
               <span style={{ color: totalOutliers > 0 ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.65)' }}>

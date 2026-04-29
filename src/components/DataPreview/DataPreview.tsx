@@ -1,15 +1,23 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, Table, Tabs, Tag, Statistic, Row, Col, Tooltip, Alert, Typography } from 'antd';
 import { InfoCircleOutlined, WarningOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import { useAppContext } from '../../context/AppContext';
-import type { ColumnsType } from 'antd/es/table';
+import type { ColumnsType, TabsProps } from 'antd';
+import { v4 as uuidv4 } from 'uuid';
 
-const { TabPane } = Tabs;
 const { Text } = Typography;
 
 const DataPreview: React.FC = () => {
   const { currentDataset } = useAppContext();
   const [activeTab, setActiveTab] = useState('data');
+
+  const tableDataWithId = useMemo(() => {
+    if (!currentDataset) return [];
+    return currentDataset.data.map((record) => ({
+      ...record,
+      _id: uuidv4()
+    }));
+  }, [currentDataset]);
 
   if (!currentDataset) {
     return (
@@ -125,10 +133,12 @@ const DataPreview: React.FC = () => {
     }
   ];
 
-  return (
-    <Card>
-      <Tabs activeKey={activeTab} onChange={setActiveTab}>
-        <TabPane tab="数据预览" key="data">
+  const tabItems: TabsProps['items'] = [
+    {
+      key: 'data',
+      label: '数据预览',
+      children: (
+        <>
           <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
             <Col span={6}>
               <Statistic
@@ -164,8 +174,8 @@ const DataPreview: React.FC = () => {
 
           <Table
             columns={columns}
-            dataSource={currentDataset.data}
-            rowKey={(record, index) => index.toString()}
+            dataSource={tableDataWithId}
+            rowKey="_id"
             scroll={{ x: 'max-content', y: 400 }}
             pagination={{
               pageSize: 20,
@@ -174,21 +184,35 @@ const DataPreview: React.FC = () => {
             }}
             size="small"
           />
-        </TabPane>
+        </>
+      )
+    },
+    {
+      key: 'fields',
+      label: '字段分析',
+      children: (
+        <Table
+          columns={fieldColumns}
+          dataSource={currentDataset.fields}
+          rowKey="name"
+          pagination={false}
+        />
+      )
+    },
+    {
+      key: 'quality',
+      label: '数据质量',
+      children: <DataQualityReport dataset={currentDataset} />
+    }
+  ];
 
-        <TabPane tab="字段分析" key="fields">
-          <Table
-            columns={fieldColumns}
-            dataSource={currentDataset.fields}
-            rowKey="name"
-            pagination={false}
-          />
-        </TabPane>
-
-        <TabPane tab="数据质量" key="quality">
-          <DataQualityReport dataset={currentDataset} />
-        </TabPane>
-      </Tabs>
+  return (
+    <Card>
+      <Tabs
+        activeKey={activeTab}
+        onChange={setActiveTab}
+        items={tabItems}
+      />
     </Card>
   );
 };
